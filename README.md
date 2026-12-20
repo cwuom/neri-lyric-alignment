@@ -18,12 +18,12 @@ This is the research code behind "Generate Word-Timed Lyrics" in [NeriPlayer](ht
 | First model alone, all 20 songs | 0.246 s | 0.045 s | 94.7 % |
 | First model alone, the 14 songs never used for tuning | 0.317 s | 0.046 s | 93.3 % |
 
-With the rules of the app, on 8,629 lines (first model alone → both models, see [docs/experiments.md](docs/experiments.md)):
+With the rules of the app, on 8,502 lines (first model alone → both models, see [docs/experiments.md](docs/experiments.md)):
 
 | Lyrics | Lines correctly word-timed | Wrong lines shown | Words within 0.3 s |
 |---|---|---|---|
-| With rough line times | 88.2 % → 89.9 % | 94 → 77 | 86.6 % → 87.8 % |
-| No times at all | 76.4 % → 76.3 % | 509 → 290 | 83.9 % → 85.5 % |
+| With rough line times | 88.5 % → 89.8 % | 93 → 75 | 86.6 % → 87.8 % |
+| No times at all | 77.1 % → 77.0 % | 508 → 290 | 83.9 % → 85.4 % |
 
 ## Align a song
 
@@ -89,7 +89,7 @@ python scripts/eval/judge.py exams/t8 exams/t13      # the second table above
 
 ## What to expect
 
-- The exports of the released checkpoints made with this code are byte-for-byte the published `.pte` files, and the evaluation scripts give the published numbers on the stored model outputs. The whole training has **not** been repeated from scratch with this tidied version.
+- The exports of the released checkpoints made with this code are byte-for-byte the published `.pte` files, and the evaluation scripts give the published numbers on the stored model outputs. Forty training steps of t3, t8 and t13 with this code differ from the original code by no more than two runs of the original code differ from each other. The whole training has **not** been repeated from scratch with this tidied version.
 - Retraining gives a model of about the same quality, not the same numbers: sampling order depends on the timing of the data processes.
 - No training data, separated vocals or checkpoints are included. Most sources have to be requested or downloaded from their owners.
 - Training was done on one Windows PC with an RTX 5070 Ti (16 GB), inference and export on macOS. Linux has not been tried.

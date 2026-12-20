@@ -16,12 +16,14 @@ Two different questions need two kinds of numbers.
 |---|---|---|
 | `fresh` | 58 | 14 JamendoLyrics songs and 44 a-cappella recordings of held-out singers and songs, put on accompaniments 2 dB louder than the voice |
 | `mix8`, `mix11` | 44 | The a-cappella songs again with the accompaniment 8 and 11 dB louder |
-| `slur` | 40 | Simulated strongly slurred singing |
+| `slur` | 37 | Simulated strongly slurred singing |
 | `mus`, `mus3`, `mus6`, `mus9` | 45 | MUSDB18 test songs with word onsets made by hand; unchanged and with the accompaniment 3, 6, 9 dB louder |
 | `languages` | 91 | 26 Cantonese pieces (speech turned into singing), 45 Mandarin pieces of real singers, 20 held-out RWC songs |
 | `ends` | | Times at which words stop |
 
-The plain sets of the first four rows have 8,629 lines. The same songs occur several times in them. `judge.py` also damages songs: a piece cut out of the audio, lines of another song mixed in, the lyrics of another song. That gives another 41,935 lines.
+The plain sets of the first four rows have 8,502 lines. The same songs occur several times in them. `judge.py` also damages songs: a piece cut out of the audio, lines of another song mixed in, the lyrics of another song. That gives another 40,594 lines.
+
+The figures on the public release page count 8,629 and 41,935 lines, because `slur` then had three more songs. They are commercial recordings that cannot be shared, so they are left out here. The other sets are the same. `ends` and `jam` never contained them.
 
 None of these songs was trained on. Some were used to choose thresholds, and all were looked at several times, so the results are somewhat optimistic. Acceptance rules for a new model were written down before its training started.
 
@@ -34,7 +36,7 @@ First model alone → both models, same C++ code (E86).
 | fresh | 96.0 → 97.0 | 10 → 11 | 94.0 → 94.5 | 90.9 → 90.6 | 35 → 27 | 92.9 → 93.4 |
 | mix8 | 91.5 → 92.2 | 9 → 8 | 84.4 → 85.0 | 81.8 → 79.1 | 50 → 29 | 82.1 → 82.7 |
 | mix11 | 82.4 → 83.4 | 19 → 8 | 75.9 → 77.0 | 71.1 → 67.2 | 75 → 31 | 72.5 → 73.7 |
-| slur | 91.4 → 94.4 | 11 → 10 | 90.3 → 91.4 | 82.2 → 81.2 | 31 → 24 | 89.0 → 90.3 |
+| slur | 94.3 → 94.5 | 10 → 8 | 91.3 → 91.3 | 89.7 → 88.4 | 30 → 24 | 89.9 → 90.4 |
 | mus | 94.3 → 94.7 | 5 → 5 | 94.7 → 95.0 | 84.1 → 84.6 | 60 → 46 | 92.5 → 93.6 |
 | mus3 | 92.8 → 93.0 | 6 → 13 | 92.0 → 92.6 | 78.9 → 80.5 | 85 → 53 | 89.5 → 90.7 |
 | mus6 | 86.2 → 89.0 | 13 → 13 | 86.0 → 87.8 | 68.0 → 69.0 | 81 → 39 | 81.8 → 84.1 |

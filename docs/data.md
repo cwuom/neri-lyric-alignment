@@ -120,6 +120,7 @@ The models listen to the mix, but the teacher needs the vocals alone. Any separa
 | `data/fma/clips_sources.jsonl`, `data/fma/full_sources.jsonl` | `src`, relative to `data/fma` | `data/fma/vocals/<id>.vocals.flac` |
 | `data/rwc/sources.jsonl` (written by `pack_rwc.py list`) | `src`, relative to `data/rwc` | `data/rwc/vocals/<id>.vocals.flac` |
 | `data/ace/list.jsonl` | `data/ace/<name>.flac` | `data/ace/vocals/<name>.vocals.flac` |
+| `data/testset.json`, for the `slur` exam only, the 6 songs with `"split": "dev"` | `audio`, relative to `data` | `data/vocals/<id>.vocals.flac` |
 
 An id such as `fma/000002` contains a folder. FMA and RWC were separated with [Mel-Band RoFormer Duality](https://huggingface.co/Aname-Tommy/Mel-Band-Roformer_Duality), run with [Music-Source-Separation-Training](https://github.com/ZFTurbo/Music-Source-Separation-Training); the generated songs with a smaller model derived from it. MUSDB18 comes with true stems, and the a-cappella sources need nothing.
 

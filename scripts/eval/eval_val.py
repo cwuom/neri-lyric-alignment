@@ -49,7 +49,8 @@ def build(snr: float, clean: bool = True, max_lines: int = 40, voice=None, fresh
     fma = [e for e in json.loads((R / "fma.json").read_text(encoding="utf-8")) if e["split"] == "val"]
     r = np.random.default_rng(2027 if fresh else 2026)
     out = []
-    for (lang, song, singer), clips in sorted(groups.items()):
+    # the order decides which accompaniment a song gets, so a change of order or of the group names gives another exam
+    for (lang, song, singer), clips in sorted(groups.items(), key=lambda g: (g[0][0] == "new_singer", g[0])):
         seen, lines, xs, t = set(), [], [], 4.0
         if fresh:
             last = {tuple(int(p[0]) for p in e["ph"] if p[0] not in (0, 255)): e for e in clips}
