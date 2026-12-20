@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: If you use this code, the method or the released models in research, please cite it as below.
+title: "Neri Lyric Alignment: On-Device Word-Level Lyrics-to-Audio Alignment for Mandarin, Cantonese, Japanese and English"
+abstract: >-
+  Given a song and its lyrics, finds when every word is sung. Two small acoustic
+  models listen to the original mix without separating the vocals, and a dynamic
+  programming aligner places the lyrics and decides for every line whether the
+  result can be trusted. Contains data preparation, training, evaluation, export
+  and the C++ aligner used in the NeriPlayer app.
+type: software
+authors:
+  - alias: cwuom
+    website: "https://github.com/cwuom"
+repository-code: "https://github.com/cwuom/neri-lyric-alignment"
+license: GPL-3.0-only
+version: 3.0.0
+date-released: "2026-12-20"
+keywords:
+  - lyrics alignment
+  - music information retrieval
+  - singing voice
+  - forced alignment
+  - knowledge distillation
+  - on-device inference

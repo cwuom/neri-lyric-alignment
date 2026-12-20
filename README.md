@@ -16,7 +16,9 @@ This is the research code behind "Generate Word-Timed Lyrics" in [NeriPlayer](ht
 | | Mean error | Median error | Within 0.3 s |
 |---|---|---|---|
 | First model alone, all 20 songs | 0.246 s | 0.045 s | 94.7 % |
-| First model alone, the 14 songs never used for tuning | 0.317 s | 0.046 s | 93.3 % |
+| First model alone, the 14 songs not used to tune it | 0.317 s | 0.046 s | 93.3 % |
+
+The other 6 songs were used for tuning. The 14 songs were looked at in many experiments, and were used for tuning themselves after this was measured, so they are not an untouched test set.
 
 With the rules of the app, on 8,502 lines (first model alone → both models, see [docs/experiments.md](docs/experiments.md)):
 
@@ -94,6 +96,18 @@ python scripts/eval/judge.py exams/t8 exams/t13      # the second table above
 - No training data, separated vocals or checkpoints are included. Most sources have to be requested or downloaded from their owners.
 - Training was done on one Windows PC with an RTX 5070 Ti (16 GB), inference and export on macOS. Linux has not been tried.
 - Cantonese was tested on speech turned into singing, not on real songs. Korean is not supported.
+
+## Use of AI tools
+
+Most of the code, the experiment scripts, the analysis of the results and the documentation were written by Claude (Anthropic), used through Claude Code and directed by cwuom, who set the goals and limits, decided which data may be used, tried the models on a phone with real songs, reported where they failed, and decided what was released.
+
+GPT-6.3 Astra (OpenAI) gave advice on the algorithm and the training, judged short clips in blind listening checks, gave word times for Japanese songs as a cross-check, and wrote the lyrics of the 722 generated training songs. Advice was measured before it was used.
+
+Nobody outside the project has repeated the results yet.
+
+## Cite
+
+See [CITATION.cff](CITATION.cff), or "Cite this repository" on GitHub.
 
 ## Licence
 

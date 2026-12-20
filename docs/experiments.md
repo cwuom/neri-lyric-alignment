@@ -55,7 +55,7 @@ JamendoLyrics, 20 English songs, original mix, no line times, word onsets, avera
 | Spotify 2023, characters / phonemes ([paper](https://arxiv.org/abs/2306.07744)) | 0.15 / 0.16 s | | 92 / 93 % | no |
 | AIST 2025 | 0.216 s | 0.041 s | 95.2 % | yes |
 | This work, first model | 0.246 s | 0.045 s | 94.7 % | no |
-| This work, the 14 songs not used for tuning | 0.317 s | 0.046 s | 93.3 % | no |
+| This work, the 14 songs not used to tune this model | 0.317 s | 0.046 s | 93.3 % | no |
 | Qwen3-ForcedAligner-0.6B, run by us (E1) | 23.6 s | 20.1 s | 13.2 % | no |
 
 The figures of others are from their papers and may use another version of the annotations. Our mean error is dominated by one song of repeated "aw ah aw"; without it the mean is 0.142 s. The Qwen model is made for speech with known segment times, so the last row only shows that such a model cannot be used directly for a whole song.
@@ -104,6 +104,7 @@ A single model is also confident where it is wrong, and no change of training or
 
 ## Known weaknesses
 
+- No exam is untouched. All of them were looked at several times when models and rules were accepted or rejected, and the rule that uses two models with line times was changed after looking at mistakes in three of them. The 14 JamendoLyrics songs were used for tuning after the figures above were measured. Of the 44 a-cappella recordings in `fresh`, 15 are other versions of songs in the tuning set.
 - Very loud accompaniment, especially distorted guitars in the same range as the voice.
 - Long repeated humming and repeated words: they can be placed in another repetition.
 - In one English song with line times, two lines start about five seconds early in both models.
