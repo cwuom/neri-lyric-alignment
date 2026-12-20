@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neri-lyric-alignment"
+version = "3.0.0"
+description = "Word-by-word lyric timing for songs in Chinese, Cantonese, Japanese and English: data preparation, training, evaluation, export, and the C++ aligner used on the phone"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+dependencies = ["torch>=2.6", "numpy>=2.0", "numba", "soundfile>=0.13", "soxr"]
+
+[project.optional-dependencies]
+run = ["executorch==1.6.0"]                                                                                 # scripts/align_song.py with .pte files
+data = ["pypinyin", "cmudict", "fugashi", "unidic-lite", "ToJyutping", "pyworld", "pyarrow", "onnxruntime", "kaldi-native-fbank"]   # everything in scripts/data except gen_ace.py
+ace = ["transformers", "diffusers", "safetensors", "accelerate"]                                            # gen_ace.py
+export = ["executorch==1.6.0", "torchao==0.18.0", "pandas"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["nla"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
